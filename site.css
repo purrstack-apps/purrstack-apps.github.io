@@ -1,0 +1,83 @@
+/* Hallmark · shape: Workbench · genre: playful · theme: Hum (deal 2/3, seed purrstack-indie-android-developer-19e1·ec5a0566·2026-12-03·r0) · job: hire · draw: manual (fast draft)
+ * hero: Stage, copy left and the Moonpaw card right · nav: edge-aligned wordmark and three links · footer: single row, wordmark and links · imagery: one slot for Moonpaw key art (user's art replaces it) · signature: Moonpaw as a lifted card-stock sheet in the hero
+ * axes: light/rounded-sans/chromatic-yellow · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V2 · weakest: proof of work, no client projects yet; services stay plain claims, no invented results */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.15 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --torn-top: polygon(0 14px, 6% 6px, 13% 12px, 21% 3px, 30% 10px, 38% 4px, 47% 13px, 55% 5px, 63% 11px, 72% 2px, 80% 9px, 88% 4px, 95% 12px, 100% 6px, 100% 100%, 0 100%);
+}
+
+body { background: var(--color-paper) var(--grain); color: var(--color-ink); font-family: var(--font-body); font-weight: 500; font-size: var(--text-md); line-height: 1.5; }
+.wrap { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 1.04; color: var(--color-ink); overflow-wrap: break-word; min-width: 0; margin: 0; }
+a { color: var(--color-accent-2); }
+
+/* nav */
+.nav-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-md); }
+.wordmark { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); color: var(--color-ink); text-decoration: none; }
+.nav-links, .footer-links { display: flex; gap: var(--space-md); list-style: none; margin: 0; padding: 0; }
+.nav-links a, .footer-links a { color: var(--color-ink-2); text-decoration: none; font-size: var(--text-sm); padding-block: var(--space-2xs); }
+.nav-links a:hover, .footer-links a:hover { color: var(--color-accent-2); text-decoration: underline; text-underline-offset: 4px; }
+
+/* hero */
+.hero { display: grid; gap: var(--space-2xl); align-items: center; padding-block: var(--space-xl) var(--space-3xl); }
+.hero h1 { font-size: var(--text-display); max-width: 11ch; }
+.lead { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 30ch; margin: var(--space-md) 0 var(--space-lg); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+@media (min-width: 900px) { .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: min(78svh, 720px); } }
+
+/* card-stock buttons */
+.btn { display: inline-flex; align-items: center; min-height: 54px; padding-inline: var(--space-lg); border-radius: var(--radius-stock); font-family: var(--font-body); font-weight: 600; font-size: var(--text-md); text-decoration: none; transition: transform 0.18s var(--ease-snap), box-shadow 0.18s var(--ease-snap); }
+.btn-primary { background: var(--color-accent) var(--grain); color: var(--color-accent-ink); box-shadow: inset 0 1px 0 var(--color-fringe), 0 5px 0 var(--color-accent-deep); transition-timing-function: var(--ease-spring); }
+.btn-secondary { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-ink-2); }
+.link-big { font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.link-big:hover { color: var(--color-ink-2); }
+.link-big:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary:hover { box-shadow: inset 0 1px 0 var(--color-fringe), 0 7px 0 var(--color-accent-deep); }
+.btn-secondary:hover { box-shadow: inset 0 0 0 2px var(--color-ink); }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--color-edge); }
+.btn:focus-visible, .feature:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; transition: none; }
+
+/* signature: Moonpaw sheet */
+.feature { display: grid; gap: var(--space-2xs); padding: var(--space-sm) var(--space-sm) var(--space-md); background: var(--color-card) var(--grain); border-radius: var(--radius-card); color: var(--color-ink); text-decoration: none; filter: var(--shadow-paper); transform: rotate(-1.5deg); transition: transform 0.25s var(--ease-snap); }
+.feature:hover { transform: rotate(0deg) translateY(-4px); }
+.slot { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-stock); background: var(--color-sugar) var(--grain); display: grid; place-items: center; overflow: hidden; }
+.slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slot-note { font-size: var(--text-sm); color: var(--color-muted); }
+.feature-name { font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); margin-top: var(--space-xs); }
+.feature-line { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* apps */
+.apps { padding-block: var(--space-3xl); display: grid; gap: var(--space-xl); }
+.apps h2, .services h2 { font-size: var(--text-section); }
+.app { background: var(--color-paper-2) var(--grain); border-radius: var(--radius-card); padding: var(--space-xl); }
+.app h3 { font-size: var(--text-2xl); }
+.app p { font-size: var(--text-lead); max-width: 38ch; margin: var(--space-sm) 0 var(--space-md); }
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; margin: 0; padding: 0; }
+.tag { font-size: var(--text-sm); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-card); color: var(--color-ink-2); }
+.tag-grow { background: var(--color-mint); color: var(--color-ink); }
+
+/* services: tiles on a kraft strip */
+.services { background: var(--color-kraft) var(--grain); clip-path: var(--torn-top); padding-block: var(--space-3xl); }
+.services h2 { color: var(--color-paper); margin-bottom: var(--space-xl); }
+.tiles { display: grid; gap: var(--space-md); list-style: none; margin: 0; padding: 0; }
+@media (min-width: 720px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { background: var(--color-card) var(--grain); border-radius: var(--radius-stock); padding: var(--space-lg); box-shadow: inset 0 1px 0 var(--color-fringe), 0 5px 0 var(--color-edge); }
+.tile h3 { font-size: var(--text-title); }
+.tile p { margin: var(--space-xs) 0 0; color: var(--color-ink-2); }
+
+/* contact: the one pear field */
+.contact { background: var(--color-accent) var(--grain); clip-path: var(--torn-top); padding-block: var(--space-3xl); margin-top: calc(-1 * var(--space-md)); }
+.contact-inner { display: grid; gap: var(--space-md); justify-items: start; }
+.contact h2 { font-size: var(--text-section); }
+.contact p { font-size: var(--text-lead); margin: 0; max-width: 34ch; }
+
+/* footer */
+.footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-xl); }
+.fine { margin: 0; font-size: var(--text-sm); color: var(--color-muted); }
+
+@media (prefers-reduced-motion: reduce) { .feature { transform: none; } .btn, .feature { transition: none; } }
